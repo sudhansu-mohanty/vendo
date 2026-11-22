@@ -93,4 +93,14 @@ Format per entry:
 **Q (BUG-002-Q3):** `app/page.tsx` had no `"use client"` directive. What was Next.js treating it as, and why did that cause a 500 error?
 **A:** Next.js treated it as a Server Component (the default). It passed `icon: Search` and `icon: Tag` (Lucide components, i.e. functions) inside the `NAV_ITEMS` array to `<NotchNav>` (a Client Component). React's RSC serialization step tried to serialize those icons for the client bundle, failed because they are functions, and threw a 500. Adding `"use client"` to `page.tsx` moved the whole file to the client and removed the boundary entirely.
 
+## Bug-003 — Scrollbar hiding
+
+**Q (BUG-003-Q1):** You add `scrollbar-width: none` to `body` in CSS but the scrollbar is still visible. What's the most likely cause, and what's the fix?
+**A:** The actual scroll container is not `body` — it's an inner element with `overflow-y: auto` (such as a layout wrapper component). Scoping scrollbar CSS to `body` only works when `body` is the scroll container. The fix is to use the universal selector `*` so every element on the page has its scrollbar hidden, regardless of which one is actually scrolling.
+
+## Bug-004 — Web font timing and text measurement
+
+**Q (BUG-004-Q1):** You call `getComputedTextLength()` inside a `useEffect` to measure how wide some text is, but the width comes back wrong (too small). What is the likely cause and fix?
+**A:** The web font hasn't loaded yet when `useEffect` fires. The browser measures the text using a narrow system fallback font instead of the intended font, returning an incorrect (smaller) value. The fix is to wrap the measurement inside `document.fonts.ready.then(...)`, which resolves only after all fonts in the document have finished loading.
+
 <!-- Add new entries below as each sprint/story is completed -->

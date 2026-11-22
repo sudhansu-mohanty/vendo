@@ -94,4 +94,84 @@ Any file that passes component references, functions, or class instances as prop
 
 ---
 
+## BUG-003 — Hiding scrollbar on `html`/`body` had no effect
+
+**Date:** 2026-11-21
+**Severity:** Minor — cosmetic, scrollbar still visible despite CSS
+
+**Symptom:** Added `scrollbar-width: none` and `::-webkit-scrollbar { display: none }` to `html` and `body` in `globals.css`, but the scrollbar remained visible on the page.
+
+### What happened
+
+The scrollbar CSS was scoped to `html` and `body`. However, the actual scrolling element was an inner `div` inside `NotchNav` (`adaptive-notch-navigation-bar.tsx`) which has the class `overflow-y-auto`. That div — not `html` or `body` — was the scroll container the browser rendered a scrollbar for.
+
+### Root cause
+
+A common misconception: the browser scrollbar always lives on `body` or `html`. In reality, **any element with `overflow: auto` or `overflow: scroll` and content taller than its height gets its own scrollbar**. `NotchNav` creates an `overflow-y-auto` content wrapper, making that div the scroll container for the page content.
+
+### Fix
+
+Changed the target from `html, body` to the universal selector `*`:
+
+```css
+* {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+}
+```
+
+This covers every element on the page, regardless of which one is the scroll container.
+
+### Prevention
+
+When hiding scrollbars, always use `*` unless you have a specific reason to scope it. Scoping to `html`/`body` only works when those elements are confirmed to be the scroll containers — which is not the case when a layout component creates its own scroll wrapper.
+
+### Questions added to LEARNINGS.md
+
+- BUG-003-Q1
+
+---
+
+## BUG-004 — SVG text panels overlapping on the squiggly marquee
+
+**Date:** 2026-11-21
+**Severity:** Visual — both marquee panels rendered on top of each other
+
+**Symptom:** The two scrolling text panels overlapped in the middle of the orange ribbon, making the text illegible.
+
+### What happened
+
+`getComputedTextLength()` was called inside `useEffect` on mount — before the Pacifico web font had finished loading. The browser used a narrow system fallback font to measure the text, returning a `phraseLength` far smaller than the actual Pacifico advance width. `gap = max(L, phraseLength)` therefore fell back to path length `L`, which was much shorter than the real phrase width. Panel 2 started well inside panel 1's visible text, causing the overlap.
+
+### Root cause
+
+Web fonts load asynchronously. `useEffect` fires synchronously after the first render — the font is not guaranteed to be available yet. `getComputedTextLength()` silently uses whatever font is currently loaded (the fallback), not the intended font.
+
+### Fix
+
+Wrapped the entire measurement + animation setup inside `document.fonts.ready.then(...)`, which resolves only after all fonts in the document have loaded. This ensures `getComputedTextLength()` uses Pacifico and returns an accurate advance width.
+
+```ts
+document.fonts.ready.then(() => {
+  const phraseLength = temp.getComputedTextLength() // now uses Pacifico ✓
+  const gap = Math.max(L, phraseLength)
+  // start rAF loop...
+})
+```
+
+A `cancelled` flag is set in the cleanup function so the async callback does nothing if the component unmounts before fonts finish loading.
+
+### Prevention
+
+Any time you measure text geometry (`getComputedTextLength`, `getBoundingClientRect` on text, canvas `measureText`) and the element uses a web font, gate the measurement behind `document.fonts.ready` or `FontFaceSet.load()`. Never assume fonts are available on first render.
+
+### Questions added to LEARNINGS.md
+
+- BUG-004-Q1
+
+---
+
 <!-- Add new bug entries below in the same format -->

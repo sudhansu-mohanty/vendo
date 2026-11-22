@@ -77,59 +77,75 @@ html[data-intro="1"] [data-transition-overlay] {
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* Hide scrollbars on every element — the actual scroll container can be
+   any element (e.g. an overflow-y-auto div inside NotchNav), not just body. */
+* {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+*::-webkit-scrollbar {
+  display: none;             /* Chrome, Safari, Opera */
+}
+
 :root {
   /* ── Slush palette ───────────────────────────────────── */
-  --carbon:          #000000; /* primary text, borders, CTA fill */
-  --paper-white:     #ffffff; /* page canvas, card surfaces */
-  --sky-wash:        #dceeff; /* hero / primary section background */
-  --concrete-gray:   #cccccc; /* secondary section background */
-  --soft-mist:       #e9e9e9; /* disabled states, subtle tints */
-  --electric-blue:   #4da2ff; /* decorative accent — NOT for CTAs */
-  --mint-pop:        #55db9c; /* decorative accent */
-  --lavender:        #e9ccff; /* soft accent wash, card fills */
-  --ember:           #fb4903; /* error / destructive */
-  --sunburst:        #ffd731; /* highlight accent */
-  --voltage-violet:  #5c4ade; /* secondary CTA, deep accent */
+  --carbon: #000000; /* primary text, borders, CTA fill */
+  --paper-white: #ffffff; /* page canvas, card surfaces */
+  --sky-wash: #dceeff; /* hero / primary section background */
+  --concrete-gray: #cccccc; /* secondary section background */
+  --soft-mist: #e9e9e9; /* disabled states, subtle tints */
+  --electric-blue: #4da2ff; /* decorative accent — NOT for CTAs */
+  --mint-pop: #55db9c; /* decorative accent */
+  --lavender: #e9ccff; /* soft accent wash, card fills */
+  --ember: #fb4903; /* error / destructive */
+  --sunburst: #ffd731; /* highlight accent */
+  --voltage-violet: #5c4ade; /* secondary CTA, deep accent */
 
   /* ── shadcn semantic slots (mapped to Slush) ─────────── */
-  --background:            #ffffff;
-  --foreground:            #000000;
-  --card:                  #ffffff;
-  --card-foreground:       #000000;
-  --popover:               #ffffff;
-  --popover-foreground:    #000000;
-  --primary:               #000000; /* black-fill CTA */
-  --primary-foreground:    #ffffff;
-  --secondary:             #dceeff; /* sky-wash */
-  --secondary-foreground:  #000000;
-  --muted:                 #e9e9e9; /* soft-mist */
-  --muted-foreground:      #666666;
-  --accent:                #e9ccff; /* lavender */
-  --accent-foreground:     #000000;
-  --destructive:           #fb4903; /* ember */
-  --border:                #000000; /* 1px black outlines everywhere */
-  --input:                 #000000;
-  --ring:                  #000000;
-  --radius:                1.25rem; /* 20px — Slush card radius */
+  --background: #ffffff;
+  --foreground: #000000;
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --popover: #ffffff;
+  --popover-foreground: #000000;
+  --primary: #000000; /* black-fill CTA */
+  --primary-foreground: #ffffff;
+  --secondary: #dceeff; /* sky-wash */
+  --secondary-foreground: #000000;
+  --muted: #e9e9e9; /* soft-mist */
+  --muted-foreground: #666666;
+  --accent: #e9ccff; /* lavender */
+  --accent-foreground: #000000;
+  --destructive: #fb4903; /* ember */
+  --border: #000000; /* 1px black outlines everywhere */
+  --input: #000000;
+  --ring: #000000;
+  --radius: 1.25rem; /* 20px — Slush card radius */
 
   /* ── Sidebar ─────────────────────────────────────────── */
-  --sidebar:                      #ffffff;
-  --sidebar-foreground:           #000000;
-  --sidebar-primary:              #000000;
-  --sidebar-primary-foreground:   #ffffff;
-  --sidebar-accent:               #dceeff;
-  --sidebar-accent-foreground:    #000000;
-  --sidebar-border:               #000000;
-  --sidebar-ring:                 #000000;
+  --sidebar: #ffffff;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #000000;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #dceeff;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #000000;
+  --sidebar-ring: #000000;
 }
 
 @keyframes marquee {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .animate-marquee { animation: none; }
+  .animate-marquee {
+    animation: none;
+  }
 }
 
 @layer base {

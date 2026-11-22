@@ -193,7 +193,7 @@ export function PageTransitionProvider({
     setPhase("writing")
 
     // Step 2: after writing finishes, start the wipe-out
-    let t2: ReturnType<typeof window.setTimeout>
+    let t2: number
     const t1 = window.setTimeout(() => {
       setPhase("wipe-out")
 
