@@ -48,7 +48,7 @@ export function SquigglyMarquee({
   ribbonColor = "#f97316",
   textColor = "#fff",
   fontSize = 70,
-  height = "clamp(260px, 34vw, 480px)",
+  height = "clamp(260px, 34vw, 490px)",
   fontFamily = "var(--font-dm-sans), 'DM Sans', sans-serif",
 }: SquigglyMarqueeProps) {
   const uid    = useId().replace(/:/g, "")
@@ -119,7 +119,7 @@ export function SquigglyMarquee({
   return (
     <div style={{ position: "relative", width: "100%", overflow: "hidden", marginBottom: -2 }}>
       <svg
-        viewBox="200 1030 1900 520"
+        viewBox="50 820 2280 870"
         style={{ display: "block", width: "100%", height }}
         preserveAspectRatio="xMidYMid slice"
         xmlns="http://www.w3.org/2000/svg"
@@ -136,7 +136,7 @@ export function SquigglyMarquee({
           <path
             id={centerId}
             fill="none"
-            d="M 250 1350 C 350 1310 700 1250 1150 1270 C 1350 1272 2000 1118 2200 900"
+            d="M -100 1500 C 400 1280 700 1245 1150 1266 C 1500 1283 1850 1110 2100 1010"
           />
         </defs>
 

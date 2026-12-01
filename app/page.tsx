@@ -98,9 +98,9 @@ const HERO_IMAGES = [
 const WHAT_TEXT = "Vendo is the marketplace your campus was missing. Free — no fees, no commission, no catch. Anonymous by default, your real name stays hidden until you choose to share. Concordia only, every account verified with a live.concordia.ca email. Buy, sell, and trade with people who share your campus."
 
 const PILLS: Record<number, { label: string; bg: string }> = {
-  7:  { label: "No listing fees",    bg: "var(--sunburst)" },
-  16: { label: "Real name hidden",   bg: "var(--mint-pop)" },
-  25: { label: "Campus verified",    bg: "var(--lavender)" },
+  11:  { label: "No listing fees",    bg: "var(--sunburst)" },
+  19: { label: "Real name hidden",   bg: "var(--mint-pop)" },
+  29: { label: "Campus verified",    bg: "var(--lavender)" },
 }
 
 function Word({ word, index, total, progress }: {
@@ -146,15 +146,12 @@ function WhatVendo() {
   const words = WHAT_TEXT.split(" ")
 
   return (
-    <section ref={ref} style={{ height: "300vh", position: "relative", background: "#fff", borderBottom: "1px solid #000" }}>
+    <section ref={ref} style={{ height: "160vh", position: "relative", background: "#fff", borderBottom: "1px solid #000" }}>
 
       {/* Animated squiggly marquee — replaces the static "What is Vendo?" banner */}
       <SquigglyMarquee text="What is Vendo?  •  Why should you care for it?  •  " />
 
-      <div style={{ position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "0 6vw" }}>
-        <p style={{ ...dmSans, fontSize: 8, letterSpacing: "0.1em", textTransform: "uppercase", marginBottom: 40, color: "#999", fontWeight: 700 }}>
-          What Vendo
-        </p>
+      <div style={{ position: "sticky", top: 0, height: "100vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "flex-start", padding: "6vh 6vw 0" }}>
         <p style={{ ...dmSans, fontSize: "clamp(17px, 2.8vw, 43px)", lineHeight: 1.3, textAlign: "center", maxWidth: 1000, margin: 0, fontWeight: 700 }}>
           {words.map((word, i) => (
             <Word key={i} word={word} index={i} total={words.length} progress={scrollYProgress} />
@@ -265,7 +262,7 @@ export default function Home() {
         </TiltedGridHero>
 
         {/* ── Blue → white fade ────────────────────────────────────────── */}
-        <div style={{ height: 160, background: "linear-gradient(to bottom, var(--sky-wash), #fff)" }} />
+        <div style={{ height: 60, background: "linear-gradient(to bottom, var(--sky-wash), #fff)" }} />
 
         {/* ── What Vendo ───────────────────────────────────────────────── */}
         <WhatVendo />
