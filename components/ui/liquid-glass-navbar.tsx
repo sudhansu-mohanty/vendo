@@ -221,7 +221,7 @@ function initGL(canvas: HTMLCanvasElement) {
 function supportsRefraction() {
   if (typeof window === "undefined" || typeof CSS === "undefined") return false
   const ua = navigator.userAgent
-  return /Chrome\/|Chromium\/|Edg\//.test(ua) && !/Firefox\//.test(ua) && !!(CSS as any).supports?.("backdrop-filter", "url(#a)")
+  return /Chrome\/|Chromium\/|Edg\//.test(ua) && !/Firefox\//.test(ua) && !!(CSS as unknown as { supports?: (a: string, b: string) => boolean }).supports?.("backdrop-filter", "url(#a)")
 }
 
 export function LiquidNavbar({
@@ -249,6 +249,7 @@ export function LiquidNavbar({
   const [fx, setFx] = React.useState({ i: -1, n: 0 })
   const dark = tone === "dark" ? 1 : 0
   const darkRef = React.useRef(dark)
+  // eslint-disable-next-line react-hooks/refs
   darkRef.current = dark
 
   /* ---- drawing ---- */
@@ -416,6 +417,7 @@ export function LiquidNavbar({
   }, [current, loop])
 
   React.useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setRefract(supportsRefraction())
     const s = st.current
     s.reduce = !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
@@ -439,6 +441,7 @@ export function LiquidNavbar({
 
   React.useLayoutEffect(() => { measure() }, [measure, items.length, compact])
   const measureRef = React.useRef(measure)
+  // eslint-disable-next-line react-hooks/refs
   measureRef.current = measure
   React.useEffect(() => {
     let lastW = -1
@@ -471,12 +474,13 @@ export function LiquidNavbar({
   const plip = () => {
     if (!sound) return
     try {
-      const AC = window.AudioContext || (window as any).webkitAudioContext
+      const AC = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext
       const ctx = (audio.current ||= new AC())
       const t = ctx.currentTime
       const o = ctx.createOscillator()
       const g = ctx.createGain()
       o.type = "sine"
+      // eslint-disable-next-line react-hooks/purity
       o.frequency.setValueAtTime(420 + Math.random() * 80, t)
       o.frequency.exponentialRampToValueAtTime(1500, t + 0.07)
       g.gain.setValueAtTime(0.0001, t)
@@ -521,7 +525,7 @@ export function LiquidNavbar({
 
   return (
     <nav
-      ref={navRef as any}
+      ref={navRef}
       className={["nimbus-nav", className].filter(Boolean).join(" ")}
       data-tone={tone}
       data-gl={gl}
@@ -565,8 +569,10 @@ export function LiquidNavbar({
           </>
         )
         return it.href ? (
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           <a key={it.label + i} {...(props as any)} href={it.href} aria-label={it.label}>{content}</a>
         ) : (
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           <button key={it.label + i} {...(props as any)} type="button" aria-label={it.label}>{content}</button>
         )
       })}

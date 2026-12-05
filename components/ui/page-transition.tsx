@@ -181,6 +181,7 @@ export function PageTransitionProvider({
     reducedRef.current = window.matchMedia("(prefers-reduced-motion: reduce)").matches
     // Remove FOUC-prevention attribute set by the inline <script> in layout.tsx
     document.documentElement.removeAttribute("data-intro")
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMounted(true)
 
     const isDev = process.env.NODE_ENV === "development"
