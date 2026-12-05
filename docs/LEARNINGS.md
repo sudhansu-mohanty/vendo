@@ -103,4 +103,18 @@ Format per entry:
 **Q (BUG-004-Q1):** You call `getComputedTextLength()` inside a `useEffect` to measure how wide some text is, but the width comes back wrong (too small). What is the likely cause and fix?
 **A:** The web font hasn't loaded yet when `useEffect` fires. The browser measures the text using a narrow system fallback font instead of the intended font, returning an incorrect (smaller) value. The fix is to wrap the measurement inside `document.fonts.ready.then(...)`, which resolves only after all fonts in the document have finished loading.
 
+## Bug-005 — CI lint errors in third-party UI components
+
+**Q (BUG-005-Q1):** You copy a UI component from an external source and push it. CI immediately fails with ESLint errors. What should you have done first, and what's the fastest way to find the errors before pushing?
+
+**A:** Run `npm run lint` locally before committing. ESLint catches errors in seconds without needing a full CI run. If you can't run it locally, at minimum scan the file for `any` casts and patterns the React Compiler flags (ref mutation in render, setState at the top of an effect body).
+
+**Q (BUG-005-Q2):** Why is `darkRef.current = dark` written directly in the render body instead of inside a `useEffect`? Isn't mutating during render bad practice?
+
+**A:** This is the documented React pattern for keeping a ref in sync with a derived value so that callbacks (like animation loops) can read the latest value without it being listed as a dependency. If it were in a `useEffect`, the ref would be one render stale on the first tick after a prop change, breaking the animation. The React Compiler ESLint rule flags it, but the pattern is intentional and correct — hence the `eslint-disable-next-line`.
+
+**Q (BUG-005-Q3):** When is it acceptable to use `eslint-disable-next-line` instead of refactoring the code?
+
+**A:** When the code is correct and the lint rule is a false positive or overly strict for the specific pattern — for example, the React Compiler flagging `Math.random()` inside an event-handler callback as "called during render", or flagging a one-time mount `setMounted(true)` as a "cascading render" risk. Always add a comment explaining why the disable is intentional, so a future reader knows it was a deliberate decision and not laziness.
+
 <!-- Add new entries below as each sprint/story is completed -->
