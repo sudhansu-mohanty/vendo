@@ -4,9 +4,6 @@ import type { CSSProperties, ReactNode } from "react"
 import { useState, useEffect, useRef } from "react"
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion"
 import { TiltedGridHero } from "@/components/ui/tilted-grid-hero"
-import { NotchNav } from "@/components/ui/adaptive-notch-navigation-bar"
-import type { NotchItemData } from "@/components/ui/adaptive-notch-navigation-bar"
-import { Search, Tag } from "lucide-react"
 import { SquigglyMarquee } from "@/components/ui/squiggly-marquee"
 
 
@@ -189,47 +186,31 @@ const FEATURES = [
 const display: CSSProperties = { fontFamily: "var(--font-bowlby), 'Bowlby One', sans-serif" }
 const dmSans: CSSProperties = { fontFamily: "var(--font-dm-sans), 'DM Sans', sans-serif" }
 
-const NAV_ITEMS: NotchItemData[] = [
-  { id: "browse", label: "Browse", icon: Search },
-  { id: "sell",   label: "Sell",   icon: Tag },
-]
-
-const NavLogo = (
-  <span style={{ ...display, fontSize: 18, letterSpacing: "0.01em" }}>
-    VENDO
-  </span>
-)
-
-const NavRight = (
-  <span style={{
-    border: "1px solid rgba(255,255,255,0.3)",
-    background: "rgba(255,255,255,0.12)",
-    color: "#fff",
-    borderRadius: 1600,
-    padding: "5px 14px",
-    fontSize: 11,
-    fontWeight: 700,
-    letterSpacing: "0.06em",
-    textTransform: "uppercase",
-    cursor: "pointer",
-  } as CSSProperties}>
-    Sign up free
-  </span>
-)
 
 /* ─── Page ───────────────────────────────────────────────────────────────── */
 
 export default function Home() {
   return (
     <>
-      <NotchNav
-      items={NAV_ITEMS}
-      defaultActiveId="browse"
-      position="top"
-      logo={NavLogo}
-      rightContent={NavRight}
-    >
       <div style={{ width: "100%" }}>
+
+        {/* ── Under construction banner ───────────────────────────────────── */}
+        <div style={{ width: "100%", background: "#000", borderBottom: "1px solid #333", padding: "10px 24px", display: "flex", alignItems: "center", justifyContent: "center", gap: 8, flexWrap: "wrap", textAlign: "center" }}>
+          <span style={{ fontSize: 13, fontWeight: 600, color: "#aaa", letterSpacing: "0.01em" }}>
+            🚧 Vendo is under construction.
+          </span>
+          <span style={{ fontSize: 13, fontWeight: 600, color: "#aaa" }}>
+            For any info, DM us on Instagram:
+          </span>
+          <a
+            href="https://instagram.com/vendomtl"
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{ fontSize: 13, fontWeight: 700, color: "#fff", textDecoration: "underline", textUnderlineOffset: 3 }}
+          >
+            @vendomtl
+          </a>
+        </div>
 
         {/* ── Hero ───────────────────────────────────────────────────────── */}
         <TiltedGridHero
@@ -328,7 +309,6 @@ export default function Home() {
         </footer>
 
       </div>
-    </NotchNav>
     </>
   )
 }
